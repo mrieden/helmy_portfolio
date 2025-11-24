@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdelrahman Helmy | Computer Science Portfolio</title>
+    <meta name="description" content="Portfolio of Abdelrahman Helmy, a first-year Computer Science & AI student focusing on Web Development and OOP projects from Helwan University.">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================================================= */
+        /* II. CSS: THE NEON TECH STYLING (Internal Styles)  */
+        /* ================================================= */
+
+        :root {
+            /* Color Palette */
+            --color-bg-main: #0D1B2A; 
+            --color-bg-card: #1A1A1A; 
+            --color-border: #2D2D2D;
+            --color-accent: #00D454; /* Neon Green Primary */
+            --color-hover: #39FF14; /* Bright Green */
+            --color-glow: #00FF41; /* Cyber Green */
+            --color-text-light: #E8E8E8; 
+            --color-text-white: #FFFFFF;
+            
+            /* Typography */
+            --font-primary: 'Inter', sans-serif;
+            --font-mono: 'IBM Plex Mono', monospace;
+            
+            /* Spacing */
+            --spacing-large: 4rem;
+            --spacing-medium: 2rem;
+            --spacing-small: 1rem;
+        }
+
+        /* --- Base & Reset --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-bg-main);
+            color: var(--color-text-light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--color-accent);
+            text-decoration: none;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        a:hover {
+            color: var(--color-hover);
+            text-shadow: 0 0 5px var(--color-glow);
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-mono);
+            color: var(--color-text-white);
+            text-transform: uppercase;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: var(--spacing-medium);
+            border-left: 4px solid var(--color-accent);
+            padding-left: var(--spacing-small);
+        }
+
+        section {
+            padding: var(--spacing-large) 10%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* --- Utility Classes --- */
+        .neon-text {
+            color: var(--color-glow);
+            text-shadow: 0 0 7px var(--color-glow), 0 0 10px var(--color-glow);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* --- Header / Navigation --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(13, 27, 42, 0.9); /* Semi-transparent background */
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 255, 65, 0.2);
+            padding: var(--spacing-small) 10%;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .nav-list a {
+            padding: 0.5rem 1rem;
+            font-weight: 600;
+            font-family: var(--font-mono);
+        }
+
+        /* --- Hero Section --- */
+        #hero {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            position: relative;
+            /* Simple background grid effect (can be enhanced with JS/Canvas) */
+            background-image: linear-gradient(var(--color-border) 1px, transparent 1px), 
+                              linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 0.5rem;
+            animation: neon-pulse 1.5s infinite alternate;
+        }
+
+        @keyframes neon-pulse {
+            from { text-shadow: 0 0 5px var(--color-glow); }
+            to { text-shadow: 0 0 10px var(--color-glow), 0 0 20px rgba(0, 255, 65, 0.6); }
+        }
+
+        #hero h3 {
+            color: var(--color-accent);
+            font-size: 1.5rem;
+            margin-bottom: var(--spacing-medium);
+        }
+
+        .cta-buttons a {
+            display: inline-block;
+            margin: 0 1rem;
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--color-accent);
+            font-family: var(--font-mono);
+            font-weight: 700;
+            transition: all 0.3s ease-in-out;
+            text-transform: uppercase;
+        }
+
+        .cta-buttons a:hover {
+            background-color: var(--color-accent);
+            color: var(--color-bg-main);
+            box-shadow: 0 0 15px var(--color-glow);
+        }
+        
+        /* --- About Section --- */
+        .about-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: var(--spacing-large);
+        }
+        
+        .stats-box {
+            background-color: var(--color-bg-card);
+            padding: var(--spacing-medium);
+            border-left: 5px solid var(--color-accent);
+        }
+        
+        .stats-box p {
+            margin-bottom: 0.75rem;
+        }
+        
+        .contact-link-box a {
+            display: block;
+            margin-bottom: 0.5rem;
+            padding: 0.25rem 0;
+        }
+
+        /* --- Projects Section --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: var(--spacing-medium);
+        }
+
+        .project-card {
+            background-color: var(--color-bg-card);
+            border: 1px solid var(--color-border);
+            padding: var(--spacing-medium);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: var(--color-glow);
+            box-shadow: 0 0 15px var(--color-glow);
+        }
+
+        .tech-stack-tag {
+            display: inline-block;
+            background: rgba(0, 212, 84, 0.2);
+            color: var(--color-accent);
+            padding: 0.2rem 0.6rem;
+            margin: 0.2rem;
+            font-family: var(--font-mono);
+            font-size: 0.8rem;
+            border-radius: 3px;
+        }
+
+        /* --- Skills Section --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-medium);
+        }
+        
+        .skill-category h3 {
+            color: var(--color-accent);
+            margin-bottom: var(--spacing-small);
+        }
+
+        .skill-bar {
+            background-color: var(--color-border);
+            height: 10px;
+            margin: 0.5rem 0 1.5rem 0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-accent), var(--color-glow));
+            width: 0; /* Initial width for animation */
+            transition: width 1.5s ease-out;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: rgba(0, 255, 65, 0.1);
+            border: 1px solid var(--color-accent);
+            padding: 0.3rem 0.7rem;
+            margin: 0.4rem 0.4rem 0.4rem 0;
+            font-family: var(--font-mono);
+            border-radius: 2px;
+            transition: background 0.3s;
+        }
+        
+        /* --- Education Section --- */
+        .education-item {
+            border-left: 3px solid var(--color-accent);
+            padding-left: var(--spacing-medium);
+            margin-bottom: var(--spacing-medium);
+            position: relative;
+        }
+        
+        .education-item::before {
+            content: '>';
+            position: absolute;
+            left: -11px;
+            top: 0;
+            color: var(--color-glow);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* --- Contact Section --- */
+        #contact {
+            background-color: var(--color-bg-card);
+        }
+        
+        .contact-form label {
+            display: block;
+            margin-top: var(--spacing-small);
+            color: var(--color-accent);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.25rem;
+            background-color: var(--color-bg-main);
+            border: 1px solid var(--color-border);
+            color: var(--color-text-light);
+            font-family: var(--font-primary);
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--color-glow);
+            box-shadow: 0 0 8px rgba(0, 255, 65, 0.5);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-submit-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            margin-top: var(--spacing-medium);
+            background-color: var(--color-accent);
+            color: var(--color-bg-main);
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            font-weight: 700;
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        .contact-submit-btn:hover {
+            background-color: var(--color-hover);
+            box-shadow: 0 0 15px var(--color-glow);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            text-align: center;
+            padding: var(--spacing-small);
+            border-top: 1px solid var(--color-border);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+        
+        .footer a {
+            margin: 0 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        /* --- Media Queries (Responsiveness) --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem !important; }
+            h2 { font-size: 1.8rem; }
+            section { padding: var(--spacing-large) 5%; }
+            .nav-list { justify-content: space-around; }
+            .about-content { grid-template-columns: 1fr; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Animated Progress Bar CSS (for demonstration/placeholder) */
+        .animated-skill .skill-level {
+            width: 90%; /* Java, OOP - High Proficiency */
+        }
+        .animated-skill.mid .skill-level {
+            width: 75%; /* C++, Python, HTML/CSS */
+        }
+        .animated-skill.low .skill-level {
+            width: 60%; /* PHP, SQL */
+        }
+        
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <nav>
+            <ul class="nav-list">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="hero" class="container">
+        <div>
+            <h1 class="neon-text">Abdelrahman Helmy</h1>
+            <h3 class="neon-text">Computer Science Student | Web Developer | Aspiring Software Engineer</h3>
+            <p>Building Tomorrow's Solutions Today. My journey as a first-year Computer Science student is driven by a passion for creating impactful software, focusing on solid fundamentals and hands-on project execution.</p>
+            <div class="cta-buttons" style="margin-top: var(--spacing-medium);">
+                <a href="#projects">View Projects</a>
+                <a href="#contact">Contact Me</a>
+            </div>
+        </div>
+    </section>
+
+    <hr style="border-color: var(--color-border); margin: 0;">
+
+    <section id="about" class="container">
+        <h2><span class="neon-text">//</span> About Me</h2>
+        <div class="about-content">
+            <div class="bio">
+                <p>I am a highly motivated first-year Computer Science and AI student at Helwan University, blending a strong academic foundation with practical project experience.</p>
+                <p style="margin-top: var(--spacing-small);">My core focus is mastering **Object-Oriented Programming (OOP)** and system design principles. I have demonstrated an ability to deliver fully functional web and desktop applications, showcasing a strong grasp of fundamentals and an enthusiasm for continuous learning. I am actively seeking opportunities to apply and expand my knowledge in real-world software development.</p>
+                <h3 style="margin-top: var(--spacing-medium); font-size: 1.2rem;">Current Focus Areas</h3>
+                <p>OOP, Data Structures & Algorithms, Clean Code Architecture, Full-Stack Web Development.</p>
+            </div>
+            <div class="stats-box">
+                <p><strong class="neon-text">Location:</strong> Cairo, Egypt</p>
+                <p><strong class="neon-text">Current Year:</strong> 1st Year (2024-2028)</p>
+                <p><strong class="neon-text">Major Projects:</strong> 2+ End-to-End Solutions</p>
+                <h3 style="margin-top: var(--spacing-medium); font-size: 1.2rem;">Connect</h3>
+                <div class="contact-link-box">
+                    <a href="tel:+201121587528">📞 +201121587528</a>
+                    <a href="mailto:abelrahmanhelmy195@gamail.com">📧 abelrahmanhelmy195@gamail.com</a>
+                    <a href="[Link to LinkedIn profile]" target="_blank">🔗 LinkedIn Profile</a>
+                    <a href="[Link to GitHub profile]" target="_blank">💻 GitHub Profile</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="container" style="background-color: var(--color-bg-card);">
+        <h2><span class="neon-text">//</span> Featured Projects</h2>
+        <div class="projects-grid">
+            
+            <div class="project-card">
+                <h3>Book Store Website <span class="neon-text">[Web]</span></h3>
+                <p>Fully functional e-commerce website with a responsive dual-theme design, focused on user experience and backend integration.</p>
+                <p style="margin-top: var(--spacing-small);">
+                    <span class="tech-stack-tag">HTML</span>
+                    <span class="tech-stack-tag">CSS</span>
+                    <span class="tech-stack-tag">JavaScript</span>
+                    <span class="tech-stack-tag">PHP</span>
+                </p>
+                <ul style="margin-top: var(--spacing-small); padding-left: 1.5rem;">
+                    <li>Responsive two-theme design</li>
+                    <li>Shopping cart functionality</li>
+                    <li>Backend processing with PHP</li>
+                </ul>
+                <p style="margin-top: var(--spacing-small); font-style: italic;">**Achievement:** Complete end-to-end e-commerce implementation.</p>
+                <div style="margin-top: var(--spacing-small);">
+                    <a href="#" target="_blank">View GitHub Repo</a> | <a href="#" target="_blank">Live Demo</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <h3>Hotel Reservation Management System <span class="neon-text">[System]</span></h3>
+                <p>Complete reservation management system developed as a desktop application with a user-friendly GUI.</p>
+                <p style="margin-top: var(--spacing-small);">
+                    <span class="tech-stack-tag">Java</span>
+                    <span class="tech-stack-tag">OOP Principles</span>
+                    <span class="tech-stack-tag">GUI (JavaFX/Swing)</span>
+                </p>
+                <ul style="margin-top: var(--spacing-small); padding-left: 1.5rem;">
+                    <li>User-friendly graphical interface</li>
+                    <li>Reservation management functionality</li>
+                    <li>OOP design patterns (SOLID)</li>
+                </ul>
+                <p style="margin-top: var(--spacing-small); font-style: italic;">**Achievement:** Enterprise-level application demonstrating OOP best practices.</p>
+                <div style="margin-top: var(--spacing-small);">
+                    <a href="#" target="_blank">View GitHub Repo</a> | <a href="#" target="_blank">Demo Video</a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="skills" class="container">
+        <h2><span class="neon-text">//</span> Technical Skills</h2>
+        <div class="skills-grid">
+            
+            <div class="skill-category">
+                <h3 style="color: var(--color-glow);">Programming Languages</h3>
+                <p>C</p><div class="skill-bar animated-skill mid"><div class="skill-level"></div></div>
+                <p>Java</p><div class="skill-bar animated-skill"><div class="skill-level"></div></div>
+                <p>Python</p><div class="skill-bar animated-skill mid"><div class="skill-level"></div></div>
+                <p>C++</p><div class="skill-bar animated-skill mid"><div class="skill-level"></div></div>
+                <p>SQL</p><div class="skill-bar animated-skill low"><div class="skill-level"></div></div>
+            </div>
+            
+            <div class="skill-category">
+                <h3 style="color: var(--color-glow);">Web Development</h3>
+                <p>HTML5, CSS3, JavaScript (ES6+), PHP</p>
+                <h3 style="margin-top: var(--spacing-medium); color: var(--color-glow);">Core Concepts & Tools</h3>
+                <span class="skill-tag">Object-Oriented Programming (OOP)</span>
+                <span class="skill-tag">SOLID Principles</span>
+                <span class="skill-tag">Data Structures & Algorithms</span>
+                <span class="skill-tag">Git / Version Control</span>
+                <span class="skill-tag">Database Management</span>
+            </div>
+            
+            <div class="skill-category">
+                <h3 style="color: var(--color-glow);">Education & Languages</h3>
+                
+                <div class="education-item">
+                    <h4>Computers and Artificial Intelligence</h4>
+                    <p>Helwan University | October 2024 - 2028</p>
+                    <p style="color: var(--color-accent);">1st Year (First Semester)</p>
+                </div>
+                
+                <h4 style="margin-top: var(--spacing-medium);">Language Proficiency</h4>
+                <p>Arabic: <strong class="neon-text">Native</strong></p>
+                <p>English: <strong class="neon-text">Very Good</strong></p>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2><span class="neon-text">//</span> Get In Touch</h2>
+        <p style="text-align: center; margin-bottom: var(--spacing-medium); font-size: 1.2rem;">> Let's Work Together: **Building the Future Today**</p>
+        
+        <form class="contact-form" action="#" method="POST" onsubmit="alert('Thank you for your message, Abdelrahman will get back to you soon!'); return false;">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="subject">Subject:</label>
+            <input type="text" id="subject" name="subject">
+
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" required></textarea>
+
+            <button type="submit" class="contact-submit-btn">Send Message <span class="neon-text">>>></span></button>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div style="margin-bottom: 0.5rem;">
+            <a href="mailto:abelrahmanhelmy195@gamail.com" title="Email">📧</a>
+            <a href="[Link to LinkedIn profile]" target="_blank" title="LinkedIn">🔗</a>
+            <a href="[Link to GitHub profile]" target="_blank" title="GitHub">💻</a>
+        </div>
+        <p>Copyright &copy; 2024 Abdelrahman Helmy. <span class="neon-text">Code & Design by AH.</span></p>
+        </footer>
+    
+    <script>
+        // Smooth Scrolling Functionality (Ensures smooth scrolling in all browsers)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Skill Bar Animation Trigger on Scroll
+        document.addEventListener('DOMContentLoaded', () => {
+            const skillBars = document.querySelectorAll('.skill-bar');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated-skill');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.7 
+            });
+
+            skillBars.forEach(bar => {
+                // Determine initial width based on CSS classes (e.g., mid, low) 
+                // This script will re-add the CSS class that triggers the animation
+                // which is already styled in the CSS above for demonstration
+                // In a production environment, you would use this JS to dynamically set the width style
+                if (bar.classList.contains('mid')) {
+                    bar.querySelector('.skill-level').style.width = '75%';
+                } else if (bar.classList.contains('low')) {
+                    bar.querySelector('.skill-level').style.width = '60%';
+                } else {
+                    bar.querySelector('.skill-level').style.width = '90%';
+                }
+                observer.observe(bar);
+            });
+        });
+        
+    </script>
+</body>
+</html>
